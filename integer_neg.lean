@@ -3,11 +3,17 @@ import plus
 
 open _root_ renaming nat_pairs_represent_same_integer → R
 
-private def swap ( x : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.2, x.1 ⟩ 
+private def swap ( x : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.2, x.1 ⟩
 
-private theorem well_defined { x y : ℕ × ℕ } 
+private theorem well_defined { x y : ℕ × ℕ }
 : R x y → R ( swap x ) ( swap y ) := by
-  sorry
+  intro h
+  unfold R at h
+  unfold R
+  unfold swap
+  obtain ⟨ n, hn ⟩ := h
+  exists n
+  exact hn.symm
 
 
 private def f ( x : ℕ × ℕ ) : ℤ := Quotient.mk integer_setoid ( swap x )
@@ -19,5 +25,3 @@ private theorem c ( x y : ℕ × ℕ ) : R x y → f x = f y := by
 
 def ℤ.neg : ℤ → ℤ :=
   Quotient.lift f c
-
-
