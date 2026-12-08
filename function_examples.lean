@@ -1,11 +1,10 @@
-
 import natural_numbers
 import functions
 import plus_comm
 import succ_inj
 
 private def f : ℕ × ℕ → ℕ
-  | ⟨a, b⟩ => a + b
+| ⟨ a, b ⟩ => a + b
 
 -- Question 1: f is not injective
 example : ¬ injective f := by
@@ -18,6 +17,15 @@ example : ¬ injective f := by
     exact congrArg Prod.fst h2
   cases h3
 
+example : ¬ injective f := by
+  intro h
+  have heq : f (1, 2) = f (2, 1) := by
+    change 1 + 2 = 2 + 1
+    rw [plus_comm]
+  have hpair := h (1, 2) (2, 1) heq
+  cases hpair
+
+
 -- Question 2: f is surjective
 example : surjective f := by
   unfold surjective
@@ -25,8 +33,15 @@ example : surjective f := by
   apply Exists.intro (⟨0, n⟩ : ℕ × ℕ)
   rfl
 
-private def g : ℕ → ℕ
-  | a => 1 + a
+example : surjective f := by
+  intro n
+  apply Exists.intro (n, 0)
+  rw [f]
+  exact plus_zero n
+
+
+private def g : ℕ → ℕ 
+| a => 1 + a
 
 -- Question 3: g is injective
 example : injective g := by
@@ -35,3 +50,10 @@ example : injective g := by
   have h1 : a.succ = b.succ := by
     exact h
   exact succ_inj h1
+
+
+example : injective g := by
+  intro a b h
+  change a.succ = b.succ at h
+  apply succ_inj
+  exact h

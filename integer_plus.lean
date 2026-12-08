@@ -11,7 +11,24 @@ def pair_plus ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 + y.1, x.2 + y.2 ⟩
 
 private theorem well_defined { x1 y1 : ℕ × ℕ } { x2 y2 : ℕ × ℕ }
 : R x1 x2 → R y1 y2 → R ( pair_plus x1 y1 ) ( pair_plus x2 y2 ) := by
-  sorry
+  intro hx hy
+  unfold R at hx
+  unfold R at hy
+  unfold R
+  unfold pair_plus
+  obtain ⟨ n, hn ⟩ := hx
+  obtain ⟨ m, hm ⟩ := hy
+  exists ( n + m )
+  change (x1.1 + y1.1) + (x2.2 + y2.2) + (n + m) =
+    (x1.2 + y1.2) + (x2.1 + y2.1) + (n + m)
+  calc
+    _ = (x1.1 + x2.2 + n) + (y1.1 + y2.2 + m) := by
+      ac_rfl
+    _ = (x1.2 + x2.1 + n) + (y1.2 + y2.1 + m) := by
+      rw [hn, hm]
+    _ = _ := by
+      ac_rfl
+
 
 
 private def f ( x y : ℕ × ℕ ) : ℤ := Quotient.mk integer_setoid ( pair_plus x y )

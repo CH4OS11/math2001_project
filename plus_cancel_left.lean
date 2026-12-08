@@ -26,3 +26,11 @@ theorem plus_cancel_left2 (m n k : ℕ)
     injection h with h -- This is similar to congr, but for a prop instead of simplifing a goal.
     apply ih
     exact h
+
+
+theorem plus_cancel_left3 (m n k : ℕ)
+: k + m = k + n → m = n := by
+  intro h
+  rewrite[plus_comm k m , plus_comm k n] at h
+  exact plus_cancel_right k h
+
