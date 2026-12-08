@@ -13,6 +13,16 @@ private theorem well_defined { x y : ℕ × ℕ }
   exists n
   exact hn.symm
 
+private example { x y : ℕ × ℕ }
+: R x y → R ( swap x ) ( swap y ) := by
+  intro h
+  unfold R at h
+  unfold R
+  unfold swap
+  obtain ⟨ n, hn ⟩ := h
+  exists n
+  exact hn.symm
+
 
 private def f ( x : ℕ × ℕ ) : ℤ := Quotient.mk integer_setoid ( swap x )
 private theorem c ( x y : ℕ × ℕ ) : R x y → f x = f y := by
@@ -23,3 +33,5 @@ private theorem c ( x y : ℕ × ℕ ) : R x y → f x = f y := by
 
 def ℤ.neg : ℤ → ℤ :=
   Quotient.lift f c
+
+

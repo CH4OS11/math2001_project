@@ -22,3 +22,12 @@ theorem le_trans2 ( m n p : ℕ ) ( h₁ : m ≤ n ) (h₂ : n ≤ p) : m ≤ p 
     apply Exists.intro (k₂ + k₁)
     rewrite [← plus_assoc, hk₁, hk₂]
     rfl
+
+
+theorem le_trans3 ( m n p : ℕ ) ( h₁ : m ≤ n ) (h₂ : n ≤ p) : m ≤ p := by
+  obtain ⟨a, ha⟩ := h₁
+  obtain ⟨b, hb⟩ := h₂
+  exists (a + b)
+  rw [plus_comm a b]
+  rw [← plus_assoc]
+  rw [ha, hb]
