@@ -9,4 +9,16 @@ private def f : ℕ × ℕ → ℕ
 
 
 example : surjective f := by
-  sorry
+  unfold surjective
+  intro c
+  exists (c,0)
+  unfold f
+  change c+0=c
+  exact plus_zero c
+
+
+example : surjective f := by
+  unfold surjective
+  intro x
+  apply Exists.intro (0,x)
+  rfl

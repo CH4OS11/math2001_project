@@ -34,7 +34,6 @@ example ( n : ℕ )
     and only focus on one case at a time-/
     rewrite [h]
     decide
-
     sorry
   · -- n =1
     rewrite [h]

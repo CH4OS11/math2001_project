@@ -7,10 +7,7 @@ theorem eq_plus_same_is_zero {m n : ℕ} : m + n = m → n = 0 := by
   induction m
   case zero =>
     intro h
-    have h1 : ℕ.zero + n = n := by
-      unfold plus
-      change n=n
-      rfl
+    have h1 : ℕ.zero + n = n := zero_plus n
     rw [h1] at h
     exact h
   case succ m ih =>
@@ -21,4 +18,3 @@ theorem eq_plus_same_is_zero {m n : ℕ} : m + n = m → n = 0 := by
     have h3 := h2 h
     have h4 := ih h3
     exact h4
-    

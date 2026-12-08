@@ -11,6 +11,13 @@ private def g : ℕ → ℕ
 | a => 1 + a
 
 example : ¬ surjective g := by
+  intro h
+  obtain ⟨a, ha⟩ := h 0
+  cases a with
+| zero => contradiction
+| succ a => contradiction
+
+example : ¬ surjective g := by
   intro hsurj
   unfold surjective at hsurj
   have h := hsurj 0

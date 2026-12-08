@@ -1,5 +1,4 @@
 import natural_numbers
-import relations
 import plus
 import plus_comm
 import plus_zero
