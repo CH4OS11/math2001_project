@@ -6,8 +6,8 @@ theorem surjective_has_right_inverse { S T : Type } { f : S → T }
 := by
   intro h
   unfold surjective at h
-  let g (t : T ) := choose ( h t )
-  have hg ( t : T ) := choose_spec ( h t )
+  let g ( t: T ) := choose ( h t )
+  have hg (t:T) := choose_spec (h t)
   apply Exists.intro g
   funext t
   unfold compose

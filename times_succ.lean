@@ -9,8 +9,8 @@ theorem times_succ ( m n : ℕ )
 : m * n.succ = m + m * n := by
   induction m
   case zero =>
-    unfold times
-    unfold plus
+    rewrite [zero_times]
+    rewrite [zero_plus]
     rfl
   case succ m ih =>
     rewrite [succ_times, succ_times]

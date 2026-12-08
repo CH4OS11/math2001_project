@@ -1,5 +1,5 @@
 import natural_numbers
-
+import succ_plus
 import zero_plus
 
 theorem plus_succ ( m n : ℕ )
@@ -10,6 +10,6 @@ theorem plus_succ ( m n : ℕ )
     rewrite [zero_plus] -- and here
     rfl -- to get n.succ = n.succ
   case succ m ih =>
-    unfold plus -- applies recursive case of addition to both sides of the equation
+    rewrite [succ_plus] -- applies recursive case of addition to both sides of the equation
     rewrite [ih] -- uses ih to rewrite the left side to be the same as the right side
     rfl
