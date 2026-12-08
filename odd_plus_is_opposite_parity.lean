@@ -4,7 +4,9 @@ import plus_succ
 
 theorem odd_remainder_one (m : ℕ)
   : is_odd m → m % 2 = 1 := by
-  sorry
+  intro h
+  unfold is_odd at h
+  exact h
 
 theorem odd_plus_is_opposite_parity (m n : ℕ)
   : is_odd m → (m + n) % 2 = n.succ % 2 := by

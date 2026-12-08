@@ -10,14 +10,13 @@ private theorem well_defined { x y : ℕ × ℕ }
   sorry
 
 
-private def f ( x : ℕ × ℕ ) : ℤ := Quotient.mk integer2_setoid ( swap x )
+private def f ( x : ℕ × ℕ ) : ℤ := by
+  sorry
+
 private theorem c ( x y : ℕ × ℕ ) : R x y → f x = f y := by
-  intro h
-  unfold f
-  apply Quotient.sound
-  exact well_defined h
+  sorry
 
 def ℤ.neg : ℤ → ℤ :=
-  Quotient.lift f c
+  sorry
 
 

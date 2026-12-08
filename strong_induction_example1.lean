@@ -19,7 +19,7 @@ example ( n : ℕ ) : f n + 1 = 2^n := by
     rfl - this is another way to do it
     -/
     case succ n =>
-      unfold power
+      show f n.succ + 1 = 2 * 2^n
       have a : f n + 1 = 2^n := by
       /-if m is less than s(n) then
       we plug in m-/
@@ -42,11 +42,10 @@ example ( n : ℕ ) : f n + 1 = 2^n := by
   induction n
   case zero =>
     unfold f
-    unfold power
     rfl
   case succ n ih =>
     unfold f
-    unfold power
+    show 2 * f n + 1 + 1 = 2 * 2^n
     rewrite [<- ih]
     rewrite [<- plus_assoc]
     rewrite [times_left_distrib]

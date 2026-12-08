@@ -10,5 +10,5 @@ theorem lt_succ (n : ℕ)
     apply Exists.intro 1
     rfl
   case right =>
-    exact ne_succ n
-
+    intro nEns
+    cases nEns

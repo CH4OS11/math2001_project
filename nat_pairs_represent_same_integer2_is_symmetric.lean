@@ -5,4 +5,8 @@ import plus_comm
 open _root_ renaming nat_pairs_represent_same_integer2 → R
 
 theorem nat_pairs_represent_same_integer2_is_symmetric { x y : ℕ × ℕ } : R x y → R y x := by
-  sorry
+  intro h
+  unfold nat_pairs_represent_same_integer2 at h
+  unfold nat_pairs_represent_same_integer2
+  rewrite [plus_comm y.1 x.2, plus_comm y.2 x.1]
+  exact h.symm
